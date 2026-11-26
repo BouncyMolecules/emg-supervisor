@@ -1,0 +1,63 @@
+{
+  "_note": "All values fixed BEFORE running. Do not edit after seeing results; if you must, record why in summary.md.",
+  "data_root": "data/grabmyo",
+  "participants": [1, 2, 3, 4, 5],
+  "split": {"mode": "lopo", "dev": [], "test": []},
+  "min_participants_confirmatory": 20,
+  "seed": 20261126,
+  "n_bootstrap": 2000,
+
+  "train": {"session": 1, "trials": [1, 2, 3, 4]},
+  "bases": {
+    "s1": {"session": 1, "calib_trial": 5, "eval_trials": [6, 7]},
+    "s2": {"session": 2, "calib_trial": 1, "eval_trials": [2, 3, 4, 5, 6, 7]},
+    "s3": {"session": 3, "calib_trial": 1, "eval_trials": [2, 3, 4, 5, 6, 7]}
+  },
+  "design": {
+    "s1": ["none", "gain_global", "gain_channel", "dead_channel", "noise", "rotation", "prev_subset", "prev_rest_heavy", "transient"],
+    "s2": ["none", "gain_global", "gain_channel", "dead_channel", "noise", "rotation", "prev_subset", "prev_rest_heavy", "transient"],
+    "s3": ["none"]
+  },
+  "n_reps_random": 3,
+  "conditions": {
+    "none":            {"type": "none"},
+    "gain_global":     {"type": "gain_global", "factor": 0.5},
+    "gain_channel":    {"type": "gain_channel", "n_channels": 7, "log10_range": 0.5},
+    "dead_channel":    {"type": "dead_channel", "n_channels": 3, "residual_rel": 0.01},
+    "noise":           {"type": "noise", "n_channels": 4, "noise_rel": 1.0},
+    "rotation":        {"type": "rotation", "shift": 1},
+    "prev_subset":     {"type": "prev_subset", "n_gestures": 8},
+    "prev_rest_heavy": {"type": "prev_rest_heavy", "n_active": 3, "rest_copies": 4},
+    "transient":       {"type": "transient", "frac_segments": 0.25, "amp_rel": 10.0, "dur_s": 0.5, "freq_hz": 3.0}
+  },
+  "_rings_note": "ASSUMPTION to verify in GRABMyo docs: after KEEP, 0-7 forearm ring 1, 8-15 forearm ring 2, 16-21 wrist ring 1, 22-27 wrist ring 2.",
+  "rings": [[0,1,2,3,4,5,6,7], [8,9,10,11,12,13,14,15], [16,17,18,19,20,21], [22,23,24,25,26,27]],
+  "ring_groups": [[0, 1], [2, 3]],
+  "fs": 2048,
+  "rest_gesture": 17,
+
+  "thresholds": {
+    "harm_delta": -0.03,
+    "benefit_delta": 0.03,
+    "acceptable_margin": 0.10,
+    "regret_harmful": 0.03
+  },
+  "indicators": {
+    "bad_channel_log10": 1.0,
+    "mmd_n": 200
+  },
+  "conventional": {"conf_drop": 0.05},
+  "supervisor": {"C": 1.0, "p_threshold": 0.5, "abstain_band": 0.15},
+  "stage2": {"max_shift": 2, "min_rel_improvement": 0.10},
+
+  "criteria": {
+    "auc_supported": 0.70,
+    "auc_rejected_upper": 0.60,
+    "policy_margin": 0.02,
+    "combo_margin": 0.05,
+    "max_harm_rate_controls": 0.10,
+    "max_transient_excess": 0.10,
+    "max_abstain_rate": 0.30,
+    "indistinguishable_auc": 0.60
+  }
+}
