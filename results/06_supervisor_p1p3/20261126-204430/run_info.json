@@ -1,0 +1,12 @@
+{
+  "timestamp": "20261126-204430",
+  "config": "configs\\supervisor_p1p3.json",
+  "seed": 20261126,
+  "git_hash": "11ac198894101c975c5f6bdca38950d0b9540859",
+  "git_dirty": true,
+  "python": "3.14.0",
+  "numpy": "1.26.4",
+  "sklearn": "1.9.1",
+  "pandas": "2.3.3",
+  "n_cases": 215
+}
