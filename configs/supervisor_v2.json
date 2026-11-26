@@ -1,0 +1,66 @@
+{
+  "_status": "PROPOSAL v2 - NOT APPROVED. Do not run on real data until Ella approves and commits this file.",
+  "data_root": "data/grabmyo",
+  "stage": "A",
+  "_stage_note": "A: fit learned parts on P1-5 (already used), evaluate once on P6-21 (fresh dev). B: refit on P1-21 (LOPO), any change -> new committed config. Final: P22-43 once, only with --final and a clean, committed tree.",
+  "participants_fit": [1, 2, 3, 4, 5],
+  "participants_eval": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+  "final_test_participants": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+  "min_participants_confirmatory": 20,
+  "seed": 20261127,
+  "n_bootstrap": 2000,
+
+  "train": {"session": 1, "trials": [1, 2, 3, 4]},
+  "bases": {
+    "s1": {"session": 1, "calib_trial": 5, "probe_trial": 6, "eval_trials": [7]},
+    "s2": {"session": 2, "calib_trial": 1, "probe_trial": 2, "eval_trials": [3, 4, 5, 6, 7]},
+    "s3": {"session": 3, "calib_trial": 1, "probe_trial": 2, "eval_trials": [3, 4, 5, 6, 7]}
+  },
+  "design": {
+    "s1": ["none", "gain_global", "gain_channel", "weak_channel", "dead_channel", "noise", "rotation", "wrong_gesture", "rest_instead", "transient"],
+    "s2": ["none", "gain_global", "gain_channel", "weak_channel", "dead_channel", "noise", "rotation", "wrong_gesture", "rest_instead", "transient"],
+    "s3": ["none"]
+  },
+  "n_reps_random": 3,
+  "conditions": {
+    "none":          {"type": "none"},
+    "gain_global":   {"type": "gain_global", "factor": 0.5},
+    "gain_channel":  {"type": "gain_channel", "n_channels": 7, "log10_range": 0.5},
+    "weak_channel":  {"type": "weak_channel", "n_channels": 3, "log10_drop": 0.6},
+    "dead_channel":  {"type": "dead_channel", "n_channels": 3, "residual_rel": 0.01},
+    "noise":         {"type": "noise", "n_channels": 4, "noise_rel": 1.0},
+    "rotation":      {"type": "rotation", "shift": 1, "groups": [0]},
+    "wrong_gesture": {"type": "wrong_gesture", "n_prompts": 6},
+    "rest_instead":  {"type": "rest_instead", "n_prompts": 4},
+    "transient":     {"type": "transient", "frac_segments": 0.25, "amp_rel": 10.0, "dur_s": 0.5, "freq_hz": 3.0}
+  },
+  "bad_calibration_conditions": ["wrong_gesture", "rest_instead", "transient"],
+  "channel_failure_conditions": ["dead_channel", "noise"],
+  "rings": [[0,1,2,3,4,5,6,7], [8,9,10,11,12,13,14,15], [16,17,18,19,20,21], [22,23,24,25,26,27]],
+  "ring_groups": [[0, 1], [2, 3]],
+  "fs": 2048,
+  "rest_gesture": 17,
+  "indicators": {"bad_channel_log10": 1.0, "mmd_n": 200},
+
+  "thresholds": {"harm_delta": -0.03, "benefit_delta": 0.03, "acceptable_margin": 0.10, "regret_harmful": 0.03},
+  "segment_checks": {"burst_factor": 1.5, "inactive_ratio": 1.5, "max_repeat": 6},
+  "quality": {"features": ["prev_entropy_static", "burst_ratio", "agree"],
+              "extra_features": ["n_inactive", "n_transient_seg"], "C": 1.0, "p_bad_threshold": 0.5},
+  "channel_diagnosis": {"amp_decades_confirm": 1.0, "amp_decades_suspect": 0.5, "wl_mav_ratio_confirm": 1.3,
+                        "persistence": 0.8, "nb_corr_ratio": 0.5},
+  "rotation_diagnosis": {"max_shift": 2, "sse_margin_confirm": 0.30, "sse_margin_suspect": 0.10, "corr_gain_confirm": 0.10},
+  "verification": {"probe_gestures": [11, 12, 15, 16], "rollback_delta": 0.05, "commit_delta_ambiguous": 0.10,
+                   "noninferior_delta": 0.02, "min_gestures_better": 3, "escalate_margin": 0.10},
+  "burden": {"trial_seconds": 5, "routine_prompts": 17},
+  "v1_supervisor": {"C": 1.0, "p_threshold": 0.5, "abstain_band": 0.15},
+
+  "criteria": {
+    "renorm_default_max_harm_upper": 0.25, "renorm_default_reject_lower": 0.10,
+    "quality_auc_supported": 0.75, "quality_ci_low": 0.60, "contribution_min": 0.02,
+    "channel_precision_min": 0.90, "channel_sensitivity_min": 0.80, "benign_false_confirm_max": 0.05,
+    "rotation_precision_min": 0.90, "natural_false_remap_max": 0.10,
+    "committed_harm_max": 0.05,
+    "noninferior_margin": 0.01,
+    "unnecessary_interruption_max": 0.10, "extra_seconds_max": 30
+  }
+}

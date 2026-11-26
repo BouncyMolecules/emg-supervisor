@@ -19,3 +19,12 @@ def features(win):
     mav = np.mean(np.abs(win), axis=1)
     wl = np.sum(np.abs(np.diff(win, axis=1)), axis=1)
     return np.hstack([mav, wl])
+
+def build_session(session, participant, gestures=range(1, 18), trials=range(1, 8)):
+    X, y = [], []
+    for g in gestures:
+        for t in trials:
+            f = features(windows(load_trial(session, participant, g, t)))
+            X.append(f)
+            y += [g] * len(f)
+    return np.vstack(X), np.array(y)
